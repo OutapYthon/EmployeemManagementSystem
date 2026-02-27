@@ -1,7 +1,15 @@
 package com.example.EmployeeManagementSystem.Model;
 
-import jakarta.persistence.*;
 import java.util.List;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "employee_table")
@@ -35,7 +43,7 @@ public class Employee {
     @Column(name = "emp_password", nullable = false)
     private String password;
 
-    @Column(name = "emp_password", nullable = false,unique=true)
+    @Column(name = "emp_contact", nullable = false,unique=true)
     private String contact;
 
 
@@ -43,6 +51,9 @@ public class Employee {
     private List<Leave> leave;
     @OneToMany(mappedBy = "employee", cascade = CascadeType.ALL)
     private List<Duty> duty;
+    @ManyToOne
+    @JoinColumn(name="manager_id")
+    private Manager manager;
 
     // Constructors
     public Employee() {
@@ -155,5 +166,14 @@ public class Employee {
     public void setDuty(List<Duty> duty) {
         this.duty = duty;
     }
+
+    public Manager getManager() {
+        return manager;
+    }
+
+    public void setManager(Manager manager) {
+        this.manager = manager;
+    }
+
 }
 

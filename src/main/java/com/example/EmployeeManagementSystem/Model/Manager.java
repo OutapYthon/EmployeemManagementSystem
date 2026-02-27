@@ -14,6 +14,7 @@ import jakarta.persistence.Table;
 public class Manager {
 
     @Id
+    @Column(name="manager_id")
     private Long id;
     @Column(name="manager_name",nullable=false)
     private String name;
@@ -31,7 +32,7 @@ public class Manager {
 
     @OneToMany(mappedBy="manager",cascade=CascadeType.ALL)
     private List<Employee> employees;
-    
+    @OneToMany(mappedBy="assignedByManager",cascade=CascadeType.ALL)
     private List<Duty> dutiesAssigned;
 
     public Long getId() {
